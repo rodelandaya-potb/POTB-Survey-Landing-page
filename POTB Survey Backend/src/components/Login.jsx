@@ -13,7 +13,7 @@ export default function Login() {
     setBusy(true);
     setError("");
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    if (error) setError(error.status === 400 ? "Mali ang email o password. Pakisubukan ulit." : "Hindi maabot ang server. Tingnan ang internet o ang Supabase settings.");
+    if (error) setError(error.status === 400 ? "Incorrect email or password. Please try again." : "Unable to reach the server. Check your internet connection or the Supabase settings.");
     setBusy(false);
   };
 
@@ -26,7 +26,7 @@ export default function Login() {
         <div className="flex flex-col items-center gap-2 text-center">
           <img src={`${import.meta.env.BASE_URL}potb-logo.png`} alt="Pinoy Online Travel Biz" className="h-24 w-24 object-contain" />
           <h1 className="font-head text-[26px] leading-8">Survey Admin</h1>
-          <p className="text-sm text-brand-muted">Mag-sign in para makita ang mga sagot ng B2B partners.</p>
+          <p className="text-sm text-brand-muted">Sign in to view B2B partner survey responses.</p>
         </div>
 
         <label className="flex flex-col gap-1.5">

@@ -62,14 +62,14 @@ export default function App() {
   if (!isAdmin) {
     return (
       <Notice
-        title="Walang access ang account na ito"
+        title="This account does not have access"
         action={
           <button onClick={() => supabase.auth.signOut()} className="min-h-[44px] rounded-full border-2 border-brand-ink px-6 font-bodysemi text-[15px]">
             Sign out
           </button>
         }
       >
-        <p>Naka-login ka bilang {session.user.email}, pero hindi ito nakalista bilang admin. Humingi ng access sa may-ari ng project.</p>
+        <p>You are signed in as {session.user.email}, but this account is not listed as an admin. Ask the project owner for access.</p>
       </Notice>
     );
   }

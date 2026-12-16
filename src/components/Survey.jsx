@@ -120,7 +120,7 @@ export default function Survey({ onExit, onDone }) {
       if (error) throw error;
       onDone();
     } catch {
-      setError("Hindi naipadala ang sagot mo. Pakisubukan ulit.");
+      setError("Your response could not be submitted. Please try again.");
     } finally {
       setSending(false);
     }
@@ -142,9 +142,10 @@ export default function Survey({ onExit, onDone }) {
       </div>
 
       <div className="h-2 overflow-hidden rounded-full bg-[#EADFD0]" role="progressbar" aria-valuemin={1} aria-valuemax={SECTIONS.length} aria-valuenow={step + 1}>
-        <div className="h-2 bg-brand-yellow2 transition-all" style={{ width: `${((step + 1) / SECTIONS.length) * 100}%` }} />
+        <div className="h-2 bg-brand-yellow2 transition-all duration-500 ease-out" style={{ width: `${((step + 1) / SECTIONS.length) * 100}%` }} />
       </div>
 
+      <div key={step} className="step-in flex flex-col gap-6">
       <h1 className="font-head text-[28px] leading-9 md:text-[34px] md:leading-[40px]">{section.title}</h1>
 
       {section.questions.map((q) => (
@@ -169,7 +170,9 @@ export default function Survey({ onExit, onDone }) {
         </div>
       ) : null}
 
-      {error ? <p className="font-bodysemi text-sm text-[#B3261E]">{error}</p> : null}
+      </div>
+
+      {error ? <p role="alert" className="font-bodysemi text-sm text-[#B3261E]">{error}</p> : null}
 
       <button
         type="button"

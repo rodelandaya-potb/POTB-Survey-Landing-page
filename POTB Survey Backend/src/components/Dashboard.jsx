@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase.js";
+import Appearance from "./Appearance.jsx";
 import { QUESTIONS, answerText, contactOf, toCsv } from "../lib/format.js";
 
 const fmt = (d) => new Date(d).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" });
@@ -75,7 +76,7 @@ export default function Dashboard({ email }) {
       .select("id, created_at, answers")
       .order("created_at", { ascending: false })
       .limit(1000);
-    if (error) setError("Hindi ma-load ang mga sagot. " + error.message);
+    if (error) setError("Unable to load the responses. " + error.message);
     else setRows(data);
     setLoading(false);
   }, []);
@@ -97,6 +98,8 @@ export default function Dashboard({ email }) {
   const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
   const lastWeek = rows.filter((r) => new Date(r.created_at).getTime() >= weekAgo).length;
   const yes = rows.filter((r) => answerText(q9, r.answers?.q9) === "Yes").length;
+
+  const [tab, setTab] = useState("responses");
 
   const exportCsv = () => {
     const blob = new Blob(["﻿" + toCsv(filtered)], { type: "text/csv;charset=utf-8" });
@@ -126,6 +129,16 @@ export default function Dashboard({ email }) {
       </header>
 
       <main className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-8 md:px-8">
+        <div className="flex gap-2" role="tablist">
+          {[["responses", "Responses"], ["appearance", "Appearance"]].map(([id, label]) => (
+            <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-[40px] rounded-full border-2 px-5 font-bodysemi text-sm ${tab === id ? "border-brand-navy bg-brand-navy text-white" : "border-[#EADFD0] bg-white text-brand-muted"}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {tab === "appearance" ? <Appearance /> : (
+        <>
         <div className="flex flex-col gap-4 sm:flex-row">
           <Stat label="Total responses" value={rows.length} />
           <Stat label="Last 7 days" value={lastWeek} />
@@ -167,7 +180,7 @@ export default function Dashboard({ email }) {
               {loading ? (
                 <tr><td colSpan={6} className="px-4 py-10 text-center text-brand-muted">Loading...</td></tr>
               ) : filtered.length === 0 ? (
-                <tr><td colSpan={6} className="px-4 py-10 text-center text-brand-muted">{rows.length ? "Walang tugma sa search." : "Wala pang sagot."}</td></tr>
+                <tr><td colSpan={6} className="px-4 py-10 text-center text-brand-muted">{rows.length ? "No results match your search." : "No responses yet."}</td></tr>
               ) : (
                 filtered.map((r) => {
                   const c = contactOf(r.answers);
@@ -188,7 +201,9 @@ export default function Dashboard({ email }) {
             </tbody>
           </table>
         </div>
-        {rows.length >= 1000 ? <p className="text-sm text-brand-muted">Ipinapakita ang pinakabagong 1,000 na sagot.</p> : null}
+        {rows.length >= 1000 ? <p className="text-sm text-brand-muted">Showing the latest 1,000 responses.</p> : null}
+        </>
+        )}
       </main>
 
       {open ? <Detail row={open} onClose={() => setOpen(null)} /> : null}
