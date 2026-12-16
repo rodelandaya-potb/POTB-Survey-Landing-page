@@ -1,7 +1,6 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: ["./App.js", "./src/**/*.{js,jsx}"],
-  presets: [require("nativewind/preset")],
+export default {
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
@@ -18,13 +17,6 @@ module.exports = {
           cream: "#FFFBF2",
           chip: "#E1F4FB",
         },
-      },
-      fontFamily: {
-        head: ["Poppins_700Bold"],
-        headsemi: ["Poppins_600SemiBold"],
-        body: ["Montserrat_400Regular"],
-        bodymed: ["Montserrat_500Medium"],
-        bodysemi: ["Montserrat_600SemiBold"],
       },
     },
   },
