@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { isConfigured, supabase } from "./lib/supabase.js";
+import { isConfigured, landing, supabase } from "./lib/supabase.js";
 import Login from "./components/Login.jsx";
+import SetPassword from "./components/SetPassword.jsx";
 import Dashboard from "./components/Dashboard.jsx";
 
 function Notice({ title, children, action }) {
@@ -19,6 +20,8 @@ export default function App() {
   const [session, setSession] = useState(undefined);
   // isAdmin: undefined = checking
   const [isAdmin, setIsAdmin] = useState(undefined);
+  // true while an invited user still has to choose a password
+  const [needsPassword, setNeedsPassword] = useState(landing.invite);
 
   useEffect(() => {
     if (!isConfigured) return;
@@ -56,7 +59,18 @@ export default function App() {
   }
 
   if (session === undefined) return <Notice title="Loading..." />;
-  if (!session) return <Login />;
+  if (!session) return <Login initialError={landing.linkError} />;
+  if (needsPassword) {
+    return (
+      <SetPassword
+        email={session.user.email}
+        onDone={() => {
+          window.history.replaceState(null, "", window.location.pathname);
+          setNeedsPassword(false);
+        }}
+      />
+    );
+  }
   if (isAdmin === undefined) return <Notice title="Checking access..." />;
 
   if (!isAdmin) {

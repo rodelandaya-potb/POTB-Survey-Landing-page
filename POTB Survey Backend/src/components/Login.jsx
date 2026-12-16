@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { supabase } from "../lib/supabase.js";
 
-export default function Login() {
+export default function Login({ initialError = "" }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(initialError);
 
   const submit = async (e) => {
     e.preventDefault();

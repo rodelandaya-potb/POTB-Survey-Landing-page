@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase.js";
 import Appearance from "./Appearance.jsx";
+import Admins from "./Admins.jsx";
 import { QUESTIONS, answerText, contactOf, toCsv } from "../lib/format.js";
 
 const fmt = (d) => new Date(d).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" });
@@ -130,14 +131,14 @@ export default function Dashboard({ email }) {
 
       <main className="mx-auto flex max-w-[1200px] flex-col gap-6 px-5 py-8 md:px-8">
         <div className="flex gap-2" role="tablist">
-          {[["responses", "Responses"], ["appearance", "Appearance"]].map(([id, label]) => (
+          {[["responses", "Responses"], ["appearance", "Appearance"], ["admins", "Admins"]].map(([id, label]) => (
             <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-[40px] rounded-full border-2 px-5 font-bodysemi text-sm ${tab === id ? "border-brand-navy bg-brand-navy text-white" : "border-[#EADFD0] bg-white text-brand-muted"}`}>
               {label}
             </button>
           ))}
         </div>
 
-        {tab === "appearance" ? <Appearance /> : (
+        {tab === "appearance" ? <Appearance /> : tab === "admins" ? <Admins /> : (
         <>
         <div className="flex flex-col gap-4 sm:flex-row">
           <Stat label="Total responses" value={rows.length} />
