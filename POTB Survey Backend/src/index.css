@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-brand-cream font-body text-brand-ink antialiased; margin: 0; }
+}
+
+@layer utilities {
+  .font-head { font-family: "Poppins", system-ui, sans-serif; font-weight: 700; }
+  .font-headsemi { font-family: "Poppins", system-ui, sans-serif; font-weight: 600; }
+  .font-body { font-family: "Montserrat", system-ui, sans-serif; font-weight: 400; }
+  .font-bodymed { font-family: "Montserrat", system-ui, sans-serif; font-weight: 500; }
+  .font-bodysemi { font-family: "Montserrat", system-ui, sans-serif; font-weight: 600; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

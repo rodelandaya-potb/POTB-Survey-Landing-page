@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CONTACT_FIELDS, SECTIONS } from "../surveyData.js";
-import { SUBMIT_URL } from "../config.js";
+import { supabase } from "../lib/supabase.js";
 import { ArrowRight } from "./Icons.jsx";
 
 const inputCls =
@@ -115,16 +115,9 @@ export default function Survey({ onExit, onDone }) {
     setSending(true);
     setError("");
     try {
-      if (SUBMIT_URL) {
-        const res = await fetch(SUBMIT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ submittedAt: new Date().toISOString(), answers }),
-        });
-        if (!res.ok) throw new Error("Request failed");
-      } else {
-        console.log("POTB survey answers", JSON.stringify(answers, null, 2));
-      }
+      if (!supabase) throw new Error("Supabase is not configured");
+      const { error } = await supabase.from("survey_responses").insert({ answers });
+      if (error) throw error;
       onDone();
     } catch {
       setError("Hindi naipadala ang sagot mo. Pakisubukan ulit.");
