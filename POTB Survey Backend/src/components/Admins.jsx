@@ -15,7 +15,8 @@ async function call(body) {
   return data;
 }
 
-const redirectTo = () => `${window.location.origin}${import.meta.env.BASE_URL}`;
+// No trailing slash: the production routing only serves "/admin", not "/admin/".
+const redirectTo = () => `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, "")}`;
 
 export default function Admins() {
   const [list, setList] = useState([]);
