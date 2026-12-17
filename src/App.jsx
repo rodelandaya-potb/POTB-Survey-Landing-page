@@ -8,11 +8,12 @@ import { SURVEY_URL } from "./config.js";
 const STRIP = ["bg-brand-yellow1", "bg-brand-yellow2", "bg-brand-orange", "bg-brand-cyan", "bg-brand-blue"];
 
 const TOPICS = [
-  "Your POTB partnership",
-  "How we can improve our service",
-  "How we can help your business grow",
-  "Your trust and recommendation",
-  "Learning and development",
+  "Your partner profile and business activity",
+  "Customer service and partner experience",
+  "Product competitiveness and profitability",
+  "Business development and partner support",
+  "Learning, development and engagement",
+  "Partnership value, trust and loyalty",
   "Moving forward together",
 ];
 
@@ -101,7 +102,7 @@ function Landing({ onStart }) {
       <Container className="relative z-10 flex flex-col gap-10 pb-14 pt-6 lg:flex-row lg:items-center lg:gap-14 md:pb-24 md:pt-10">
         <div className="flex flex-col gap-6 lg:flex-1">
           <span style={{ "--d": "0ms" }} className="hero-up self-start rounded-full bg-brand-chip px-3.5 py-1.5 font-bodysemi text-sm text-brand-bluetext">
-            B2B Partner Feedback &amp; Improvement Survey
+            Annual B2B Partner Experience &amp; Business Growth Survey
           </span>
           <h1 style={{ "--d": "110ms" }} className="hero-up font-head text-[38px] leading-[44px] tracking-tight md:text-[58px] md:leading-[64px]">
             Your voice matters. Let's build a <span className="hl">better POTB</span> together.
@@ -117,7 +118,7 @@ function Landing({ onStart }) {
             </SurveyButton>
             </div>
             <span className="inline-flex items-center gap-2 text-[15px] text-brand-muted">
-              <Clock /> Takes about 3–5 minutes
+              <Clock /> Takes about 5 minutes
             </span>
           </div>
         </div>

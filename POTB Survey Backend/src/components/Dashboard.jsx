@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase.js";
 import Appearance from "./Appearance.jsx";
 import Admins from "./Admins.jsx";
-import { QUESTIONS, answerText, contactOf, toCsv } from "../lib/format.js";
+import { QUESTIONS, answerText, contactOf, npsSummary, toCsv } from "../lib/format.js";
 
 const fmt = (d) => new Date(d).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" });
 
@@ -40,6 +40,7 @@ function Detail({ row, onClose }) {
 
         <dl className="mb-6 grid gap-1 rounded-2xl bg-white p-4 text-sm">
           <div><dt className="inline font-bodysemi">Contact person: </dt><dd className="inline">{c.contact || "—"}</dd></div>
+          <div><dt className="inline font-bodysemi">Email: </dt><dd className="inline">{c.email || "—"}</dd></div>
           <div><dt className="inline font-bodysemi">Mobile/Viber/WhatsApp: </dt><dd className="inline">{c.mobile || "—"}</dd></div>
         </dl>
 
@@ -52,7 +53,15 @@ function Detail({ row, onClose }) {
               {head ? <h3 className="mb-2 mt-6 font-headsemi text-brand-bluetext">{head}</h3> : null}
               <div className="mb-2 rounded-2xl bg-white p-4">
                 <p className="font-bodysemi text-sm">{q.n}. {q.text}</p>
-                <p className={`mt-1 text-[15px] ${text ? "" : "text-brand-muted"}`}>{text || "No answer"}</p>
+                {q.type === "table" && text ? (
+                  <ul className="mt-2 divide-y divide-[#F1E8DA] text-[14px]">
+                    {q.rows.map((r) => (
+                      <li key={r} className="flex justify-between gap-4 py-1.5"><span>{r}</span><span className="font-bodysemi">{a[q.id]?.[r] ?? "—"}</span></li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className={`mt-1 text-[15px] ${text ? "" : "text-brand-muted"}`}>{text || "No answer"}</p>
+                )}
               </div>
             </div>
           );
@@ -87,8 +96,7 @@ export default function Dashboard({ email }) {
   }, [load]);
 
   const q1 = QUESTIONS.find((q) => q.id === "q1");
-  const q3 = QUESTIONS.find((q) => q.id === "q3");
-  const q9 = QUESTIONS.find((q) => q.id === "q9");
+    const q7 = QUESTIONS.find((q) => q.id === "q7");
 
   const filtered = useMemo(() => {
     const s = query.trim().toLowerCase();
@@ -98,7 +106,7 @@ export default function Dashboard({ email }) {
 
   const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
   const lastWeek = rows.filter((r) => new Date(r.created_at).getTime() >= weekAgo).length;
-  const yes = rows.filter((r) => answerText(q9, r.answers?.q9) === "Yes").length;
+  const nps = useMemo(() => npsSummary(rows), [rows]);
 
   const [tab, setTab] = useState("responses");
 
@@ -143,7 +151,8 @@ export default function Dashboard({ email }) {
         <div className="flex flex-col gap-4 sm:flex-row">
           <Stat label="Total responses" value={rows.length} />
           <Stat label="Last 7 days" value={lastWeek} />
-          <Stat label="Would recommend POTB" value={rows.length ? `${Math.round((yes / rows.length) * 100)}%` : "—"} />
+          <Stat label="Avg. recommend score (0–10)" value={nps ? nps.avg.toFixed(1) : "—"} />
+          <Stat label="Promoters (score 9–10)" value={nps ? `${Math.round(nps.promoterPct)}%` : "—"} />
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -193,8 +202,8 @@ export default function Dashboard({ email }) {
                       </td>
                       <td className="px-4 py-3">{c.contact || "—"}</td>
                       <td className="px-4 py-3">{answerText(q1, r.answers?.q1) || "—"}</td>
-                      <td className="px-4 py-3">{answerText(q3, r.answers?.q3) || "—"}</td>
-                      <td className="px-4 py-3">{answerText(q9, r.answers?.q9) || "—"}</td>
+                      <td className="px-4 py-3">{answerText(q7, r.answers?.q7) || "—"}</td>
+                      <td className="px-4 py-3">{typeof r.answers?.q22 === "number" ? `${r.answers.q22} / 10` : "—"}</td>
                     </tr>
                   );
                 })
